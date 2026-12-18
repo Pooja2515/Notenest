@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NoteNest - Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px 40px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 24px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 400px;
+            margin: 70px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .detail {
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #f4f6fb;
+            border-radius: 6px;
+        }
+
+        .detail strong {
+            color: #555;
+        }
+
+        .detail span {
+            color: #777;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            margin-top: 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background: #5367d5;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>📝 NoteNest</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <h1>My Profile</h1>
+        <div class="detail">
+            <strong>Username</strong>
+            <span>{{ user.username }}</span>
+        </div>
+        <div class="detail">
+            <strong>Email</strong>
+            <span>{{ user.email }}</span>
+        </div>
+        <a href="/dashboard" class="btn">Back to Dashboard</a>
+    </div>
+</body>
+</html>

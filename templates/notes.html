@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NoteNest - My Notes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px 40px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .create-btn, .update-btn {
+            background: #667eea;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .note {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .note h3 {
+            color: #444;
+            margin-bottom: 12px;
+        }
+
+        .note p {
+            color: #777;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+        }
+
+        .edit-form {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            margin-top: 15px;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>📝 NoteNest</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="box">
+            <h2>Create New Note</h2>
+            <form action="/notes" method="post">
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Enter note title"
+                    required>
+                <textarea
+                    name="description"
+                    placeholder="Write your note here..."
+                    required
+                ></textarea>
+                <button type="submit" class="create-btn">
+                    Create Note
+                </button>
+            </form>
+        </div>
+        <div class="box">
+            <h2>My Personal Notes</h2>
+            {% if notes %}
+                {% for note in notes %}
+                    <div class="note">
+                        <h3>{{ note.title }}</h3>
+                        <p>{{ note.description }}</p>
+                        <form
+                            action="/notes/{{ note.id }}/update"
+                            method="post"
+                            class="edit-form">
+                            <h3>Edit Note</h3>
+                            <input
+                                type="text"
+                                name="title"
+                                value="{{ note.title }}"
+                                required>
+                            <textarea
+                                name="description"
+                                required
+                            >{{ note.description }}</textarea>
+                            <button type="submit" class="update-btn">
+                                Update Note
+                            </button>
+                        </form>
+                        <form
+                            action="/notes/{{ note.id }}/delete"
+                            method="post">
+                            <button type="submit" class="delete-btn">
+                                Delete Note
+                            </button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">
+                    You haven't created any notes yet.
+                </p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
